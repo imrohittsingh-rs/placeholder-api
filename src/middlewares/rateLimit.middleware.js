@@ -1,6 +1,7 @@
 import { rateLimit } from "express-rate-limit";
 import { config } from "../config/config.js";
 import { ApiError, formatErrorResponse } from "../utils/apiError.js";
+import { ERROR_CODES } from "../constatnts/error.constants.js";
 
 export const apiRateLimiter = rateLimit({
   windowMs: config.rateLimit.windowMs,
@@ -11,7 +12,7 @@ export const apiRateLimiter = rateLimit({
   handler: (_req, res) => {
     const error = new ApiError(
       429,
-      "RATE_LIMIT_EXCEEDED",
+      ERROR_CODES.RATE_LIMIT_EXCEEDED,
       "Too many requests. Please wait before trying again.",
     );
     return res

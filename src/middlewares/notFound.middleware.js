@@ -1,5 +1,5 @@
-import { ERROR_CODES } from "../constants/errorCodes.js";
 import { ApiError, formatErrorResponse } from "../utils/apiError.js";
+import { ERROR_CODES } from "../constatnts/error.constants.js";
 
 export function notFoundHandler(req, res) {
   if (req.path.startsWith("/api/")) {

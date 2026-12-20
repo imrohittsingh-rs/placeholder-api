@@ -1,5 +1,6 @@
-import { config } from "../config/env.js";
-import { ApiError } from "../utils/errors.js";
+import { config } from "../config/config.js";
+import { ApiError } from "../utils/apiError.js";
+import { ERROR_CODES } from "../constatnts/error.constants.js";
 
 export function queryLengthLimit() {
   const qIndex = req.originalUrl.index("?");
@@ -8,7 +9,7 @@ export function queryLengthLimit() {
     if (queryLength > config.avatar.maxQueryLength) {
       throw new ApiError(
         413,
-        "LIMIT_EXCEEDED",
+        ERROR_CODES.LIMIT_EXCEEDED,
         `Query string exceeds maximum allowed length of ${config.avatar.maxQueryLength} characters.`,
       );
     }
